@@ -1561,3 +1561,18 @@ footer p {
         transition: none;
     }
 }
+/* =========================================
+   SIPANDA - SCROLL MOTION
+========================================= */
+
+.scroll-motion {
+    transition: transform 0.15s ease-out;
+    will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .scroll-motion {
+        transition: none;
+        transform: none !important;
+    }
+}
