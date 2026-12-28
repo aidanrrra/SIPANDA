@@ -993,3 +993,57 @@ async function simpanStatusPengajuanAdmin(event) {
         aktifkanScrollReveal();
     }
 })();
+/* =========================================
+   SIPANDA - GERAKAN ELEMEN SAAT SCROLL
+========================================= */
+
+(function () {
+    let elemenMotion = [];
+
+    function siapkanScrollMotion() {
+        elemenMotion = document.querySelectorAll(
+            '.welcome-banner, ' +
+            '.stat-card, ' +
+            '.dashboard-card, ' +
+            '.content-card, ' +
+            '.service-card, ' +
+            '.admin-stat-card, ' +
+            '.admin-table-section, ' +
+            '.admin-detail-section'
+        );
+
+        elemenMotion.forEach(elemen => {
+            elemen.classList.add('scroll-motion');
+        });
+    }
+
+    let sedangScroll = false;
+
+    window.addEventListener('scroll', function () {
+        if (sedangScroll) return;
+
+        sedangScroll = true;
+
+        requestAnimationFrame(function () {
+            const posisiScroll = window.scrollY;
+
+            elemenMotion.forEach((elemen, index) => {
+                const posisi = elemen.getBoundingClientRect().top;
+
+                if (posisi < window.innerHeight && posisi > -elemen.offsetHeight) {
+                    const gerakan = Math.sin(posisiScroll * 0.015 + index) * 3;
+
+                    elemen.style.translate = `0 ${gerakan}px`;
+                }
+            });
+
+            sedangScroll = false;
+        });
+    });
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', siapkanScrollMotion);
+    } else {
+        siapkanScrollMotion();
+    }
+})();
