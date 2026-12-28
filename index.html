@@ -1,0 +1,657 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIPANDA - Pelayanan Administrasi Desa</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="logo">
+            <div class="logo-icon">S</div>
+            <div>
+                <h2>SIPANDA</h2>
+                <p>Pelayanan Administrasi Desa</p>
+            </div>
+        </div>
+
+        <nav id="menuPublik">
+            <a href="#beranda">Beranda</a>
+            <a href="#layanan">Layanan</a>
+            <a href="#tentang">Tentang</a>
+        </nav>
+
+        <div class="nav-buttons" id="tombolPublik">
+            <button class="btn-outline" onclick="tampilkanLogin()">Masuk</button>
+            <button class="btn-primary" onclick="tampilkanDaftar()">Daftar</button>
+        </div>
+
+        <div class="nav-buttons hidden" id="tombolDashboard">
+            <span id="namaNavbar"></span>
+            <button class="btn-outline" onclick="keluarAkun()">Keluar</button>
+        </div>
+    </header>
+
+
+    <!-- HALAMAN PUBLIK -->
+    <div id="halamanPublik">
+        <main>
+            <section class="hero" id="beranda">
+                <div class="hero-content">
+                    <span class="tagline">PELAYANAN DESA BERBASIS DIGITAL</span>
+
+                    <h1>
+                        Pelayanan Administrasi Desa
+                        Kini Lebih <span>Mudah dan Cepat</span>
+                    </h1>
+
+                    <p>
+                        Ajukan surat keterangan dan pantau proses
+                        pengajuan secara online tanpa harus
+                        berulang kali datang ke kantor desa.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <button class="btn-primary" onclick="tampilkanDaftar()">
+                            Mulai Pengajuan
+                        </button>
+                        <button class="btn-outline" onclick="tampilkanLogin()">
+                            Masuk Akun
+                        </button>
+                    </div>
+                </div>
+
+                <div class="hero-illustration">
+                    <div class="illustration-card">
+                        <div class="illustration-icon">🏛️</div>
+                        <h3>Pelayanan Desa</h3>
+                        <p>Lebih praktis, tertib, dan transparan.</p>
+                        <div class="status-example">
+                            <span class="status-dot"></span>
+                            Sistem pelayanan digital
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="services" id="layanan">
+                <div class="section-heading">
+                    <span class="tagline">LAYANAN KAMI</span>
+                    <h2>Layanan Administrasi Desa</h2>
+                    <p>Pilih jenis surat yang ingin kamu ajukan.</p>
+                </div>
+
+                <div class="service-grid">
+                    <div class="service-card">
+                        <div class="service-icon">🏠</div>
+                        <h3>Surat Keterangan Domisili</h3>
+                        <p>Untuk keterangan tempat tinggal warga.</p>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon">🏪</div>
+                        <h3>Surat Keterangan Usaha</h3>
+                        <p>Untuk menerangkan kepemilikan usaha.</p>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon">📄</div>
+                        <h3>Surat Keterangan Tidak Mampu</h3>
+                        <p>Untuk keperluan administrasi tertentu.</p>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon">📋</div>
+                        <h3>Surat Pengantar</h3>
+                        <p>Untuk kebutuhan administrasi warga.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="about" id="tentang">
+                <div class="about-content">
+                    <span class="tagline">TENTANG SIPANDA</span>
+                    <h2>Pelayanan Administrasi dalam Satu Sistem</h2>
+                    <p>
+                        SIPANDA merupakan sistem informasi pelayanan
+                        administrasi desa yang dirancang untuk
+                        mempermudah proses pengajuan surat dan
+                        pemantauan status pengajuan secara digital.
+                    </p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <h3>SIPANDA</h3>
+            <p>Sistem Informasi Pelayanan Administrasi Desa</p>
+            <p>© 2026 SIPANDA. Semua hak dilindungi.</p>
+        </footer>
+    </div>
+
+
+    <!-- DASHBOARD -->
+    <main id="halamanDashboard" class="dashboard hidden">
+
+        
+<section class="welcome-banner" id="welcomeBannerWarga">
+    <div class="welcome-content">
+
+        <span class="welcome-label">
+            <span class="welcome-dot"></span>
+            DASHBOARD WARGA
+        </span>
+
+        <h1>Selamat Datang! 👋</h1>
+
+        <h2 id="sapaanWarga">Halo, Warga SIPANDA!</h2>
+
+        <p>
+            Urus surat desa kini lebih mudah.
+            Ajukan permohonan dan pantau status
+            pelayananmu dalam satu tempat.
+        </p>
+
+        <div class="welcome-feature">
+            <span>✓</span>
+            Pelayanan administrasi lebih praktis
+        </div>
+
+    </div>
+
+    <div class="welcome-decoration">
+        <div class="welcome-icon-circle">
+            <span>📄</span>
+        </div>
+        <div class="welcome-floating-icon">✓</div>
+    </div>
+</section>
+        <!-- DASHBOARD WARGA -->
+        <div id="dashboardWarga" class="hidden">
+
+            <section class="stat-grid">
+                <div class="stat-card">
+                    <span class="stat-icon">📄</span>
+                    <p>Total Pengajuan</p>
+                    <h2 id="jumlahPengajuan">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-icon">⏳</span>
+                    <p>Menunggu Verifikasi</p>
+                    <h2 id="jumlahMenunggu">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-icon">⚙️</span>
+                    <p>Sedang Diproses</p>
+                    <h2 id="jumlahDiproses">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-icon">✅</span>
+                    <p>Selesai</p>
+                    <h2 id="jumlahSelesai">0</h2>
+                </div>
+            </section>
+
+            <!-- FORM PENGAJUAN -->
+            <section class="dashboard-card">
+                <div class="dashboard-card-heading">
+                    <div>
+                        <span class="tagline">LAYANAN SURAT</span>
+                        <h2>Ajukan Surat Baru</h2>
+                        <p>Isi formulir berikut sesuai kebutuhanmu.</p>
+                    </div>
+                </div>
+
+                <form id="formPengajuan">
+                    <div class="form-group">
+                        <label for="jenisSurat">Jenis surat</label>
+                        <select id="jenisSurat" required>
+                            <option value="">-- Pilih jenis surat --</option>
+                            <option value="Surat Keterangan Domisili">Surat Keterangan Domisili</option>
+                            <option value="Surat Keterangan Usaha">Surat Keterangan Usaha</option>
+                            <option value="Surat Keterangan Tidak Mampu">Surat Keterangan Tidak Mampu</option>
+                            <option value="Surat Pengantar">Surat Pengantar</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="keperluan">Keperluan pengajuan</label>
+                        <textarea
+                            id="keperluan"
+                            rows="4"
+                            minlength="10"
+                            maxlength="500"
+                            placeholder="Jelaskan tujuan penggunaan surat..."
+                            required
+                        ></textarea>
+                        <small>Minimal 10 karakter dan maksimal 500 karakter.</small>
+                    </div>
+
+                    <button type="submit" class="btn-primary" id="tombolAjukan">
+                        Kirim Pengajuan
+                    </button>
+
+                    <p id="pesanPengajuan" class="pesan"></p>
+                </form>
+            </section>
+
+            <!-- DAFTAR PENGAJUAN -->
+            <section class="dashboard-card">
+                <div class="dashboard-card-heading">
+                    <div>
+                        <span class="tagline">PEMANTAUAN</span>
+                        <h2>Pengajuan Saya</h2>
+                        <p>Daftar surat yang pernah kamu ajukan.</p>
+                    </div>
+
+                    <button class="btn-outline" onclick="muatPengajuanWarga()">
+                        Muat Ulang
+                    </button>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No.</th>
+                                <th>Nomor Pengajuan</th>
+                                <th>Jenis Surat</th>
+                                <th>Tanggal</th>
+                                <th>Status</th>
+                                <th>Catatan Admin</th>
+                                <th>Riwayat</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelPengajuan">
+                            <tr>
+                                <td colspan="7" class="empty-table">
+                                    Memuat data pengajuan...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p id="pesanTabel" class="pesan"></p>
+            </section>
+
+            <!-- RIWAYAT STATUS -->
+            <section class="dashboard-card hidden" id="bagianRiwayat">
+                <div class="dashboard-card-heading">
+                    <div>
+                        <span class="tagline">RIWAYAT PERUBAHAN</span>
+                        <h2>Riwayat Status Pengajuan</h2>
+                        <p id="nomorRiwayat"></p>
+                    </div>
+
+                    <button class="btn-outline" onclick="tutupRiwayat()">
+                        Tutup
+                    </button>
+                </div>
+
+                <div id="isiRiwayat"></div>
+            </section>
+
+        </div>
+
+
+        
+<!-- DASHBOARD ADMIN SIPANDA -->
+<div id="dashboardAdmin" class="admin-dashboard hidden">
+
+    <!-- HEADER ADMIN -->
+    <section class="welcome-banner admin-welcome">
+        <div class="welcome-content">
+            <span class="welcome-label">
+                <span class="welcome-dot"></span>
+                DASHBOARD ADMINISTRATOR
+            </span>
+
+            <h1>Selamat Datang, Admin! 👋</h1>
+
+            <h2 id="sapaanAdmin">Panel Pengelolaan SIPANDA</h2>
+
+            <p>
+                Kelola pengajuan surat warga, periksa permohonan,
+                dan perbarui status pelayanan administrasi desa
+                melalui satu dashboard.
+            </p>
+
+            <div class="welcome-feature">
+                <span>✓</span>
+                Sistem pengelolaan pelayanan administrasi desa
+            </div>
+        </div>
+
+        <div class="welcome-decoration">
+            <div class="welcome-icon-circle">
+                <span>📋</span>
+            </div>
+            <div class="welcome-floating-icon">✓</div>
+        </div>
+    </section>
+
+    <!-- RINGKASAN PENGAJUAN -->
+    <section class="admin-statistics">
+
+        <div class="admin-stat-card">
+            <div class="admin-stat-icon">📄</div>
+            <div>
+                <p>Total Pengajuan</p>
+                <h3 id="adminJumlahTotal">0</h3>
+            </div>
+        </div>
+
+        <div class="admin-stat-card">
+            <div class="admin-stat-icon">⏳</div>
+            <div>
+                <p>Menunggu Verifikasi</p>
+                <h3 id="adminJumlahMenunggu">0</h3>
+            </div>
+        </div>
+
+        <div class="admin-stat-card">
+            <div class="admin-stat-icon">⚙️</div>
+            <div>
+                <p>Sedang Diproses</p>
+                <h3 id="adminJumlahDiproses">0</h3>
+            </div>
+        </div>
+
+        <div class="admin-stat-card">
+            <div class="admin-stat-icon">✅</div>
+            <div>
+                <p>Pengajuan Selesai</p>
+                <h3 id="adminJumlahSelesai">0</h3>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- DAFTAR PENGAJUAN -->
+    <section class="dashboard-card admin-table-section">
+
+        <div class="admin-section-heading">
+            <div>
+                <span class="tagline">DATA PELAYANAN</span>
+                <h2>Daftar Pengajuan Surat</h2>
+                <p>
+                    Lihat dan kelola seluruh permohonan surat
+                    yang diajukan oleh warga.
+                </p>
+            </div>
+
+            <button
+                type="button"
+                class="admin-refresh-button"
+                onclick="muatPengajuanAdmin()">
+                ↻ Muat Ulang
+            </button>
+        </div>
+
+        <!-- PENCARIAN DAN FILTER -->
+        <div class="admin-filter-area">
+
+            <div class="admin-search-box">
+                <label for="cariPengajuanAdmin">
+                    Cari Pengajuan
+                </label>
+
+                <input
+                    type="text"
+                    id="cariPengajuanAdmin"
+                    placeholder="Cari nama warga atau nomor pengajuan..."
+                >
+            </div>
+
+            <div class="admin-filter-box">
+                <label for="filterStatusAdmin">
+                    Filter Status
+                </label>
+
+                <select id="filterStatusAdmin">
+                    <option value="">Semua Status</option>
+                    <option value="Menunggu Verifikasi">
+                        Menunggu Verifikasi
+                    </option>
+                    <option value="Sedang Diproses">
+                        Sedang Diproses
+                    </option>
+                    <option value="Perlu Perbaikan">
+                        Perlu Perbaikan
+                    </option>
+                    <option value="Selesai">
+                        Selesai
+                    </option>
+                    <option value="Ditolak">
+                        Ditolak
+                    </option>
+                </select>
+            </div>
+
+        </div>
+
+        <div id="pesanAdmin" class="admin-message"></div>
+
+        <!-- TABEL PENGAJUAN -->
+        <div class="admin-table-wrapper">
+
+            <table class="admin-table">
+
+                <thead>
+                    <tr>
+                        <th>No.</th>
+                        <th>Nomor Pengajuan</th>
+                        <th>Nama Warga</th>
+                        <th>Jenis Surat</th>
+                        <th>Tanggal</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tabelPengajuanAdmin">
+
+                    <tr>
+                        <td colspan="7" class="admin-empty">
+                            Data pengajuan akan ditampilkan di sini.
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <!-- DETAIL PENGAJUAN -->
+    <section
+        id="detailPengajuanAdmin"
+        class="dashboard-card admin-detail-section hidden">
+
+        <div class="admin-section-heading">
+            <div>
+                <span class="tagline">INFORMASI PERMOHONAN</span>
+                <h2>Detail Pengajuan Surat</h2>
+                <p>Periksa informasi permohonan sebelum memperbarui status.</p>
+            </div>
+        </div>
+
+        <div class="admin-detail-grid">
+
+            <div class="admin-detail-item">
+                <span>Nomor Pengajuan</span>
+                <strong id="detailNomorAdmin">-</strong>
+            </div>
+
+            <div class="admin-detail-item">
+                <span>Nama Warga</span>
+                <strong id="detailNamaAdmin">-</strong>
+            </div>
+
+            <div class="admin-detail-item">
+                <span>Email Warga</span>
+                <strong id="detailEmailAdmin">-</strong>
+            </div>
+
+            <div class="admin-detail-item">
+                <span>Jenis Surat</span>
+                <strong id="detailJenisAdmin">-</strong>
+            </div>
+
+            <div class="admin-detail-item">
+                <span>Tanggal Pengajuan</span>
+                <strong id="detailTanggalAdmin">-</strong>
+            </div>
+
+            <div class="admin-detail-item">
+                <span>Status Saat Ini</span>
+                <strong id="detailStatusAdmin">-</strong>
+            </div>
+
+        </div>
+
+        <div class="admin-purpose-box">
+            <span>Keperluan Surat</span>
+            <p id="detailKeperluanAdmin">-</p>
+        </div>
+
+        <div class="admin-purpose-box">
+            <span>Catatan Admin Sebelumnya</span>
+            <p id="detailCatatanLamaAdmin">Belum ada catatan.</p>
+        </div>
+
+        <!-- FORM PERUBAHAN STATUS -->
+        <div class="admin-update-form">
+
+            <h3>Perbarui Status Pengajuan</h3>
+
+            <form id="formStatusAdmin">
+
+                <div class="admin-form-group">
+
+                    <label for="statusBaruAdmin">
+                        Status Baru
+                    </label>
+
+                    <select id="statusBaruAdmin" required>
+                        <option value="Menunggu Verifikasi">
+                            Menunggu Verifikasi
+                        </option>
+                        <option value="Sedang Diproses">
+                            Sedang Diproses
+                        </option>
+                        <option value="Perlu Perbaikan">
+                            Perlu Perbaikan
+                        </option>
+                        <option value="Selesai">
+                            Selesai
+                        </option>
+                        <option value="Ditolak">
+                            Ditolak
+                        </option>
+                    </select>
+
+                </div>
+
+                <div class="admin-form-group">
+
+                    <label for="catatanBaruAdmin">
+                        Catatan untuk Warga
+                    </label>
+
+                    <textarea
+                        id="catatanBaruAdmin"
+                        rows="4"
+                        maxlength="500"
+                        placeholder="Masukkan catatan atau informasi untuk warga..."
+                    ></textarea>
+
+                </div>
+
+                <div id="pesanStatusAdmin"></div>
+
+                <div class="admin-action-buttons">
+
+                    <button
+                        type="submit"
+                        id="tombolSimpanStatus"
+                        class="admin-save-button">
+                        Simpan Perubahan
+                    </button>
+
+                    <button
+                        type="button"
+                        class="admin-cancel-button"
+                        onclick="tutupDetailPengajuanAdmin()">
+                        Tutup Detail
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </section>
+
+</div>
+
+    </main>
+
+
+    <!-- MODAL LOGIN DAN PENDAFTARAN -->
+    <div id="modalAkun" class="modal">
+        <div class="modal-content">
+            <button class="close-button" onclick="tutupModal()">×</button>
+
+            <div class="modal-logo">SIPANDA</div>
+
+            <h2 id="judulModal">Masuk Akun</h2>
+            <p id="deskripsiModal">
+                Silakan masuk untuk menggunakan layanan.
+            </p>
+
+            <form id="formAkun">
+                <div id="kolomNama" class="form-group hidden">
+                    <label for="nama">Nama lengkap</label>
+                    <input type="text" id="nama" placeholder="Masukkan nama lengkap">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="Masukkan email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="kataSandi">Kata sandi</label>
+                    <input type="password" id="kataSandi" placeholder="Masukkan kata sandi" required>
+                </div>
+
+                <button type="submit" class="btn-primary full-width" id="tombolAkun">
+                    Masuk
+                </button>
+            </form>
+
+            <p class="switch-account" id="teksPindah">
+                Belum memiliki akun?
+                <a href="#" onclick="tampilkanDaftar(); return false;">Daftar sekarang</a>
+            </p>
+
+            <p id="pesanAkun" class="pesan"></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
