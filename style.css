@@ -50,26 +50,40 @@ a {
    2. WARNA UTAMA SIPANDA
 ========================================= */
 
+/* =========================================
+   2. WARNA UTAMA SIPANDA
+   KONSEP: FOREST LUXE
+========================================= */
+
 :root {
-    --primary: #176b52;
-    --primary-dark: #10543f;
-    --primary-light: #edf8f3;
-    --green-soft: #d7eee3;
-    --green-accent: #1d956c;
+    /* WARNA IDENTITAS UTAMA */
+    --primary: #246B55;
+    --primary-dark: #153B32;
+    --primary-light: #EAF2ED;
+    --green-soft: #DCE9DF;
+    --green-accent: #477B68;
 
-    --background: #f8fafc;
-    --white: #ffffff;
+    /* WARNA LATAR */
+    --background: #F3F7F4;
+    --white: #FFFFFF;
 
-    --text: #1e293b;
-    --muted: #64748b;
-    --border: #e2e8f0;
+    /* WARNA TEKS */
+    --text: #24352E;
+    --muted: #718078;
+    --border: #DCE5DE;
 
-    --yellow: #f0b84b;
-    --red: #dc5555;
+    /* WARNA STATUS DAN PERINGATAN */
+    --yellow: #E5B85C;
+    --red: #C85C5C;
 }
+
 
 /* =========================================
    3. NAVBAR BERANDA
+========================================= */
+
+/* =========================================
+   3. NAVBAR BERANDA - FOREST LUXE
 ========================================= */
 
 .navbar {
@@ -77,8 +91,9 @@ a {
     justify-content: space-between;
     align-items: center;
     padding: 18px 7%;
-    background: white;
-    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    background: #FFFFFF;
+    border-bottom: 1px solid #E5ECE7;
+    box-shadow: 0 4px 18px rgba(21,59,50,0.045);
     position: sticky;
     top: 0;
     z-index: 10;
@@ -91,26 +106,28 @@ a {
 }
 
 .logo-icon {
-    background: var(--primary);
+    background: linear-gradient(135deg, #153B32, #246B55);
     color: white;
-    width: 42px;
-    height: 42px;
+    width: 44px;
+    height: 44px;
     border-radius: 12px;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 22px;
     font-weight: bold;
+    box-shadow: 0 4px 10px rgba(21,59,50,0.15);
 }
 
 .logo h2 {
-    color: var(--primary);
+    color: #153B32;
     font-size: 21px;
+    letter-spacing: 0.3px;
 }
 
 .logo p {
     font-size: 11px;
-    color: var(--muted);
+    color: #718078;
     margin-top: 3px;
 }
 
@@ -120,22 +137,18 @@ nav {
 }
 
 nav a {
-    color: #475569;
+    color: #53645B;
     font-size: 14px;
+    font-weight: 600;
+    transition: color 0.2s ease;
 }
 
 nav a:hover {
-    color: var(--primary);
-}
-
-.nav-buttons {
-    display: flex;
-    gap: 10px;
-    align-items: center;
+    color: #246B55;
 }
 
 /* =========================================
-   4. TOMBOL
+   4. TOMBOL - FOREST LUXE
 ========================================= */
 
 button {
@@ -144,47 +157,55 @@ button {
 }
 
 .btn-primary {
-    background: var(--primary);
+    background: linear-gradient(135deg, #153B32, #246B55);
     color: white;
     padding: 13px 22px;
-    border-radius: 8px;
+    border-radius: 9px;
     display: inline-block;
+    box-shadow: 0 4px 12px rgba(21,59,50,0.13);
+    transition: all 0.25s ease;
 }
 
 .btn-primary:hover {
-    background: var(--primary-dark);
+    background: linear-gradient(135deg, #102F29, #1B5846);
+    transform: translateY(-2px);
+    box-shadow: 0 7px 16px rgba(21,59,50,0.18);
 }
 
 .btn-outline {
     background: white;
-    border: 1px solid var(--primary);
-    color: var(--primary);
+    border: 1px solid #246B55;
+    color: #246B55;
     padding: 12px 22px;
-    border-radius: 8px;
+    border-radius: 9px;
     display: inline-block;
+    transition: all 0.25s ease;
 }
 
 .btn-outline:hover {
-    background: var(--primary-light);
+    background: #EAF2ED;
+    border-color: #153B32;
+    color: #153B32;
 }
 
 .btn-secondary {
-    background: var(--yellow);
+    background: #E5B85C;
     color: #463515;
     padding: 12px 20px;
-    border-radius: 8px;
+    border-radius: 9px;
 }
 
 .btn-danger {
-    background: var(--red);
+    background: #C85C5C;
     color: white;
     padding: 12px 20px;
-    border-radius: 8px;
+    border-radius: 9px;
 }
 
 .full-width {
     width: 100%;
 }
+
 
 /* =========================================
    5. BERANDA / HERO
