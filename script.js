@@ -940,3 +940,56 @@ async function simpanStatusPengajuanAdmin(event) {
     }
 }
 
+
+/* =========================================
+   SIPANDA - ANIMASI MUNCUL SAAT SCROLL
+========================================= */
+
+(function () {
+    function aktifkanScrollReveal() {
+        const elemen = document.querySelectorAll(
+            '.welcome-banner, ' +
+            '.stat-card, ' +
+            '.dashboard-card, ' +
+            '.content-card, ' +
+            '.service-card, ' +
+            '.about-content, ' +
+            '.admin-stat-card, ' +
+            '.admin-table-section, ' +
+            '.admin-detail-section, ' +
+            '.illustration-card'
+        );
+
+        if (!('IntersectionObserver' in window)) {
+            elemen.forEach(item => {
+                item.classList.add('scroll-reveal', 'is-visible');
+            });
+            return;
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.12
+        });
+
+        elemen.forEach(item => {
+            item.classList.add('scroll-reveal');
+            observer.observe(item);
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener(
+            'DOMContentLoaded',
+            aktifkanScrollReveal
+        );
+    } else {
+        aktifkanScrollReveal();
+    }
+})();
