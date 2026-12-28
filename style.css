@@ -1465,3 +1465,10 @@ footer p {
 #welcomeBannerWarga .welcome-decoration {
     margin-right: 45px;
 }
+/* PERBAIKAN NAVBAR KHUSUS HP */
+@media (max-width: 650px) {
+    .navbar {
+        position: relative !important;
+        top: auto !important;
+    }
+}
