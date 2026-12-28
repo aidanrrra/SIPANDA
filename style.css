@@ -77,10 +77,10 @@ a {
     --red: #C85C5C;
 }
 
-
 /* =========================================
    3. NAVBAR BERANDA
 ========================================= */
+
 
 /* =========================================
    3. NAVBAR BERANDA - FOREST LUXE
@@ -580,27 +580,35 @@ footer p {
     margin-bottom: 30px;
 }
 
+
 .stat-card {
-    background: white;
+    background: #FFFFFF;
     padding: 25px;
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.03);
+    border: 1px solid #DCE5DE;
+    border-radius: 15px;
+    box-shadow: 0 5px 18px rgba(21,59,50,0.045);
     min-width: 0;
+    transition: all 0.25s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 22px rgba(21,59,50,0.09);
 }
 
 .stat-card h3 {
-    color: var(--muted);
+    color: #718078;
     font-size: 13px;
     font-weight: normal;
     margin-bottom: 12px;
 }
 
 .stat-card .number {
-    color: var(--primary);
+    color: #246B55;
     font-size: 32px;
     font-weight: bold;
 }
+
 
 /* =========================================
    13. KARTU KONTEN DASHBOARD
@@ -608,25 +616,25 @@ footer p {
 
 .dashboard-card,
 .content-card {
-    background: white;
+    background: #FFFFFF;
     padding: 28px;
-    border: 1px solid var(--border);
-    border-radius: 14px;
+    border: 1px solid #DCE5DE;
+    border-radius: 16px;
     margin-bottom: 25px;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.025);
+    box-shadow: 0 5px 18px rgba(21,59,50,0.04);
     min-width: 0;
 }
 
 .dashboard-card h2,
 .content-card h2 {
-    color: #173b31;
+    color: #153B32;
     font-size: 20px;
     margin-bottom: 10px;
 }
 
 .dashboard-card > p,
 .content-card > p {
-    color: var(--muted);
+    color: #718078;
     font-size: 13px;
     margin-bottom: 20px;
 }
@@ -961,6 +969,7 @@ footer p {
    WELCOME BANNER DASHBOARD WARGA
 ================================= */
 
+
 .welcome-banner {
     position: relative;
     overflow: hidden;
@@ -968,12 +977,12 @@ footer p {
     justify-content: space-between;
     align-items: center;
     gap: 25px;
-    background: linear-gradient(120deg, #10543f, #176b52, #218363);
-    padding: 25px 30px;
+    background: linear-gradient(120deg, #153B32 0%, #246B55 60%, #477B68 100%);
+    padding: 30px 35px;
     border-radius: 18px;
     margin-bottom: 30px;
     min-height: 0;
-    box-shadow: 0 10px 25px rgba(23,107,82,0.12);
+    box-shadow: 0 10px 28px rgba(21,59,50,0.14);
 }
 
 .welcome-content {
