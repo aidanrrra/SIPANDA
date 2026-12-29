@@ -1595,3 +1595,12 @@ footer p {
     min-height: 220px;
     box-sizing: border-box;
 }
+/* MENYESUAIKAN LEBAR BANNER WARGA DENGAN KOTAK DASHBOARD */
+
+#welcomeBannerWarga {
+    width: 86%;
+    max-width: 1204px;
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
+}
