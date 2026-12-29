@@ -993,57 +993,81 @@ async function simpanStatusPengajuanAdmin(event) {
         aktifkanScrollReveal();
     }
 })();
+
 /* =========================================
-   SIPANDA - GERAKAN ELEMEN SAAT SCROLL
+   SIPANDA - SLOW MOTION SCROLL REVEAL
+   BERANDA + DASHBOARD WARGA + ADMIN
 ========================================= */
 
 (function () {
-    let elemenMotion = [];
 
-    function siapkanScrollMotion() {
-        elemenMotion = document.querySelectorAll(
+    function aktifkanScrollReveal() {
+
+        const elemen = document.querySelectorAll(
+            '#halamanPublik section, ' +
+            '.hero-content, ' +
+            '.hero-image, ' +
+            '.service-card, ' +
+            '.feature-card, ' +
+            '.about-content, ' +
+            '.illustration-card, ' +
             '.welcome-banner, ' +
             '.stat-card, ' +
             '.dashboard-card, ' +
             '.content-card, ' +
-            '.service-card, ' +
             '.admin-stat-card, ' +
             '.admin-table-section, ' +
             '.admin-detail-section'
         );
 
-        elemenMotion.forEach(elemen => {
-            elemen.classList.add('scroll-motion');
-        });
-    }
+        if (!('IntersectionObserver' in window)) {
+            elemen.forEach(item => {
+                item.classList.add('scroll-reveal', 'is-visible');
+            });
+            return;
+        }
 
-    let sedangScroll = false;
+        const observer = new IntersectionObserver((entries) => {
 
-    window.addEventListener('scroll', function () {
-        if (sedangScroll) return;
+            entries.forEach(entry => {
 
-        sedangScroll = true;
+                if (entry.isIntersecting) {
 
-        requestAnimationFrame(function () {
-            const posisiScroll = window.scrollY;
+                    entry.target.classList.add('is-visible');
 
-            elemenMotion.forEach((elemen, index) => {
-                const posisi = elemen.getBoundingClientRect().top;
+                } else {
 
-                if (posisi < window.innerHeight && posisi > -elemen.offsetHeight) {
-                    const gerakan = Math.sin(posisiScroll * 0.015 + index) * 3;
+                    entry.target.classList.remove('is-visible');
 
-                    elemen.style.translate = `0 ${gerakan}px`;
                 }
+
             });
 
-            sedangScroll = false;
+        }, {
+            threshold: 0.12,
+            rootMargin: '0px 0px -5% 0px'
         });
-    });
+
+        elemen.forEach(item => {
+
+            item.classList.add('scroll-reveal');
+            observer.observe(item);
+
+        });
+
+    }
 
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', siapkanScrollMotion);
+
+        document.addEventListener(
+            'DOMContentLoaded',
+            aktifkanScrollReveal
+        );
+
     } else {
-        siapkanScrollMotion();
+
+        aktifkanScrollReveal();
+
     }
+
 })();
