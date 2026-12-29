@@ -296,17 +296,23 @@ async function muatPengajuanWarga() {
 
         const daftar = hasil.dataPengajuan || [];
 
-        document.getElementById("jumlahPengajuan").textContent =
-            daftar.length;
+        
+animasiAngka("jumlahPengajuan", daftar.length);
 
-        document.getElementById("jumlahMenunggu").textContent =
-            daftar.filter(item => item.status === "Menunggu Verifikasi").length;
+animasiAngka(
+    "jumlahMenunggu",
+    daftar.filter(item => item.status === "Menunggu Verifikasi").length
+);
 
-        document.getElementById("jumlahDiproses").textContent =
-            daftar.filter(item => item.status === "Sedang Diproses").length;
+animasiAngka(
+    "jumlahDiproses",
+    daftar.filter(item => item.status === "Sedang Diproses").length
+);
 
-        document.getElementById("jumlahSelesai").textContent =
-            daftar.filter(item => item.status === "Selesai").length;
+animasiAngka(
+    "jumlahSelesai",
+    daftar.filter(item => item.status === "Selesai").length
+);
 
         tampilkanTabelPengajuan(daftar);
 
@@ -474,6 +480,11 @@ document.getElementById("formPengajuan").addEventListener(
             pesan.textContent =
                 "Berhasil! Nomor pengajuan kamu: " +
                 hasil.nomorPengajuan;
+tampilkanNotifikasi(
+    "Pengajuan Berhasil!",
+    "Nomor pengajuan kamu: " + hasil.nomorPengajuan,
+    "success"
+);
 
             document.getElementById("formPengajuan").reset();
 
@@ -483,6 +494,11 @@ document.getElementById("formPengajuan").addEventListener(
 
             pesan.style.color = "#dc2626";
             pesan.textContent = error.message;
+tampilkanNotifikasi(
+    "Pengajuan Gagal",
+    error.message,
+    "error"
+);
 
         } finally {
 
@@ -718,10 +734,11 @@ function tampilkanStatistikAdmin() {
         item => item.status === "Selesai"
     ).length;
 
-    document.getElementById("adminJumlahTotal").textContent = total;
-    document.getElementById("adminJumlahMenunggu").textContent = menunggu;
-    document.getElementById("adminJumlahDiproses").textContent = diproses;
-    document.getElementById("adminJumlahSelesai").textContent = selesai;
+    
+animasiAngka("adminJumlahTotal", total);
+animasiAngka("adminJumlahMenunggu", menunggu);
+animasiAngka("adminJumlahDiproses", diproses);
+animasiAngka("adminJumlahSelesai", selesai);
 }
 
 
@@ -941,58 +958,6 @@ async function simpanStatusPengajuanAdmin(event) {
 }
 
 
-/* =========================================
-   SIPANDA - ANIMASI MUNCUL SAAT SCROLL
-========================================= */
-
-(function () {
-    function aktifkanScrollReveal() {
-        const elemen = document.querySelectorAll(
-            '.welcome-banner, ' +
-            '.stat-card, ' +
-            '.dashboard-card, ' +
-            '.content-card, ' +
-            '.service-card, ' +
-            '.about-content, ' +
-            '.admin-stat-card, ' +
-            '.admin-table-section, ' +
-            '.admin-detail-section, ' +
-            '.illustration-card'
-        );
-
-        if (!('IntersectionObserver' in window)) {
-            elemen.forEach(item => {
-                item.classList.add('scroll-reveal', 'is-visible');
-            });
-            return;
-        }
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('is-visible');
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, {
-            threshold: 0.12
-        });
-
-        elemen.forEach(item => {
-            item.classList.add('scroll-reveal');
-            observer.observe(item);
-        });
-    }
-
-    if (document.readyState === 'loading') {
-        document.addEventListener(
-            'DOMContentLoaded',
-            aktifkanScrollReveal
-        );
-    } else {
-        aktifkanScrollReveal();
-    }
-})();
 
 /* =========================================
    SIPANDA - SLOW MOTION SCROLL REVEAL
@@ -1071,3 +1036,116 @@ async function simpanStatusPengajuanAdmin(event) {
     }
 
 })();
+
+/* =========================================
+   SIPANDA - FUNGSI POP-UP NOTIFICATION
+========================================= */
+
+function tampilkanNotifikasi(judul, pesan, tipe = "success") {
+
+    let container = document.getElementById("sipandaToastContainer");
+
+    if (!container) {
+        container = document.createElement("div");
+        container.id = "sipandaToastContainer";
+        container.setAttribute("aria-live", "polite");
+        document.body.appendChild(container);
+    }
+
+    const notifikasi = document.createElement("div");
+    notifikasi.className = "sipanda-toast " + tipe;
+
+    let ikon = "✓";
+
+    if (tipe === "error") {
+        ikon = "×";
+    } else if (tipe === "warning") {
+        ikon = "!";
+    }
+
+    const ikonWadah = document.createElement("div");
+    ikonWadah.className = "sipanda-toast-icon";
+    ikonWadah.textContent = ikon;
+
+    const isi = document.createElement("div");
+    isi.className = "sipanda-toast-content";
+
+    const judulElemen = document.createElement("strong");
+    judulElemen.textContent = judul;
+
+    const pesanElemen = document.createElement("p");
+    pesanElemen.textContent = pesan;
+
+    isi.appendChild(judulElemen);
+    isi.appendChild(pesanElemen);
+
+    const tombolTutup = document.createElement("button");
+    tombolTutup.className = "sipanda-toast-close";
+    tombolTutup.type = "button";
+    tombolTutup.textContent = "×";
+    tombolTutup.setAttribute("aria-label", "Tutup notifikasi");
+
+    notifikasi.appendChild(ikonWadah);
+    notifikasi.appendChild(isi);
+    notifikasi.appendChild(tombolTutup);
+
+    container.appendChild(notifikasi);
+
+    function tutupNotifikasi() {
+        notifikasi.classList.remove("show");
+
+        setTimeout(function() {
+            notifikasi.remove();
+
+            if (container && container.children.length === 0) {
+                container.remove();
+            }
+        }, 400);
+    }
+
+    tombolTutup.addEventListener("click", tutupNotifikasi);
+
+    requestAnimationFrame(function() {
+        notifikasi.classList.add("show");
+    });
+
+    setTimeout(tutupNotifikasi, 4500);
+}
+
+/* =========================================
+   SIPANDA - ANIMASI ANGKA STATISTIK
+========================================= */
+
+function animasiAngka(idElemen, angkaTujuan) {
+
+    const elemen = document.getElementById(idElemen);
+
+    if (!elemen) return;
+
+    const target = Number(angkaTujuan) || 0;
+    const durasi = 1200;
+    const mulai = performance.now();
+
+    elemen.textContent = "0";
+
+    function hitungSekarang(waktu) {
+
+        const progres = Math.min((waktu - mulai) / durasi, 1);
+
+        // Efek gerakan melambat menjelang angka akhir
+        const gerakan = 1 - Math.pow(1 - progres, 3);
+
+        const angkaSaatIni = Math.floor(gerakan * target);
+
+        elemen.textContent = angkaSaatIni.toLocaleString("id-ID");
+
+        if (progres < 1) {
+            requestAnimationFrame(hitungSekarang);
+        } else {
+            elemen.textContent = target.toLocaleString("id-ID");
+        }
+    }
+
+    requestAnimationFrame(hitungSekarang);
+}
+
