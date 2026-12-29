@@ -1576,3 +1576,22 @@ footer p {
         transform: none !important;
     }
 }
+
+/* =========================================
+   SAMAKAN UKURAN BANNER WARGA DAN ADMIN
+========================================= */
+
+#welcomeBannerWarga {
+    width: 100%;
+    max-width: 1160px;
+    margin-left: auto;
+    margin-right: auto;
+    min-height: 220px;
+    box-sizing: border-box;
+}
+
+.admin-welcome {
+    width: 100%;
+    min-height: 220px;
+    box-sizing: border-box;
+}
