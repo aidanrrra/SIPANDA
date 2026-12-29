@@ -1677,3 +1677,32 @@ button:hover,
     }
 }
 
+/* =========================================
+   SIPANDA - HOVER BERUBAH MENJADI PUTIH
+========================================= */
+
+.stat-card,
+.service-card,
+.feature-card,
+.dashboard-card,
+.content-card,
+.admin-stat-card {
+    transition:
+        background-color 0.4s ease,
+        color 0.4s ease,
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+.stat-card:hover,
+.service-card:hover,
+.feature-card:hover,
+.dashboard-card:hover,
+.content-card:hover,
+.admin-stat-card:hover {
+    background: #FFFFFF !important;
+    color: #24352E;
+    transform: translateY(-6px);
+    box-shadow: 0 14px 30px rgba(21, 59, 50, 0.13);
+}
+
